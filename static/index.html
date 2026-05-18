@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteka - Kompletny CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Zarzadzanie Biblioteka</h1>
+
+  <div id="feedback"></div>
+
+  <div class="main-container">
+
+    <div class="left-column">
+
+      <div class="form-box">
+        <h2 id="formTitle">Dodaj nowa ksiazke</h2>
+        <form id="bookForm">
+          <input type="hidden" id="bookId">
+
+          <label>Tytul <input type="text" id="title" required></label>
+          <label>Autor <input type="text" id="author" required></label>
+          <label>Rok <input type="number" id="year" min="1000" max="2100" required></label>
+          <label>Gatunek <input type="text" id="genre" placeholder="np. Fantasy"></label>
+
+          <div class="form-buttons">
+            <button type="submit" id="btnSubmit" class="btn-save">Dodaj ksiazke</button>
+            <button type="button" id="btnCancel" class="btn-cancel" style="display: none;" onclick="cancelEdit()">Anuluj edycje</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="search-box">
+        <h2>Wyszukiwarka</h2>
+        <label>Szukaj ogólne (tytul/autor) <input type="text" id="searchInput"></label>
+        <label>Gatunek <input type="text" id="genreInput"></label>
+        <label>Dostepnosc
+          <select id="availSelect">
+            <option value="">Wszystkie</option>
+            <option value="true">Dostepne</option>
+            <option value="false">Wypozyczone</option>
+          </select>
+        </label>
+        <div class="search-actions">
+          <button onclick="applyFilters()" class="btn-search">Szukaj</button>
+          <button onclick="clearFilters()" class="btn-clear">Wyczysc filtry</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="right-column">
+      <h2>Lista ksiazek</h2>
+      <div id="counterInfo" class="counter-info">Znaleziono: 0 ksiazek</div>
+
+      <div id="pageContent"></div>
+
+      <div class="pagination">
+        <button id="btnPrev" onclick="changePage(-1)">Poprzednia</button>
+        <span id="pageInfo">Strona 1 z 1</span>
+        <button id="btnNext" onclick="changePage(1)">Nastepna</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
